@@ -17,6 +17,8 @@ class SnapshotTests(unittest.TestCase):
         result = audit(Portfolio((position(),), D("800")), NOW)
         self.assertEqual(result["portfolio_value_egp"], D("2000"))
         self.assertEqual(result["unrealized_pnl_egp"], D("200"))
+        self.assertEqual(result["positions"][0]["weight"], D(".6"))
+        self.assertEqual(result["sector_weights"]["Industrial"], D(".6"))
         self.assertEqual(result["stress_loss_egp"], D("120"))
         self.assertEqual(result["stress_loss_fraction"], D(".06"))
         self.assertIsNone(result["drawdown"])

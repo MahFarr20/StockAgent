@@ -1,5 +1,7 @@
 # Development milestones
 
+The versioned [requirements baseline](REQUIREMENTS.md) and [progress matrix](PROGRESS.md) are authoritative for acceptance.
+
 | Milestone | Scope | Acceptance |
 |---|---|---|
 | M0 | Repository foundation, privacy, local CSV ingestion | Unit tests and reproducible offline demo |
@@ -11,6 +13,7 @@
 | M6 | Explainable AI proposals and decision log | Human review, missing-data refusal, citation and freshness gates |
 | M7 | Backtest and paper validation | Out-of-sample tests, costs, slippage, suspensions |
 | M8 | Personal dashboard and monitoring | Reviewable, secure scheduled alerts; no automated execution |
+| M9 | Commercial readiness | Explicit licensing, regulatory, privacy and security review |
 
 Data-provider access is a separate engineering gate. No unofficial brokerage API, credential sharing, or data redistribution assumed. Commercial use requires explicit licensing and review of applicable regulations.
 

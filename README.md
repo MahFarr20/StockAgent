@@ -2,7 +2,7 @@
 
 This is an AI agent for stock analysis.
 
-An Egyptian Exchange research and portfolio monitoring project. Initial release 0.1.0 is an offline, read-only engineering foundation. No brokerage API, trading capability, LLM or live monitoring is implemented.
+An Egyptian Exchange research and portfolio monitoring project. Version 0.2.0 is an offline, read-only engineering foundation with daily historical research. No brokerage API, trading capability, LLM or live monitoring is implemented.
 
 ## Windows quick start
 
@@ -16,6 +16,20 @@ py -3.12 -m venv .venv
 ```
 
 The example is fictional. Copy its CSV to a local ignored `private/` directory for real holdings and replace its rows with data you are authorized to use. Use EGP, one consolidated row per ticker, and actual timezone-aware quote timestamps. Pass your actual available investment cash separately. Never commit actual portfolio data, credentials or generated reports, or rely on an example quote as a live price.
+
+## Daily historical research
+
+```powershell
+.\.venv\Scripts\python.exe -m stockagent.history_cli examples/synthetic_daily_history.csv --ticker DEMO-A --as-of 2026-12-30T14:30:00+02:00
+```
+
+The fictional dataset uses illustrative dates and offsets; it is not an EGX session calendar. For authorized local CSV input, use one row per reported session with ticker, session (YYYY-MM-DD), open, high, low, close, volume, as_of (exchange-local timestamp with offset), source, basis (unadjusted/split_adjusted/total_return_adjusted/unknown) and kind (synthetic/user_supplied/licensed). Kind and basis are declarations, not verified entitlements. Import requires chronologically sorted observations, consistent source and basis. No interpolation or fabricated candles. EMA uses SMA seed, RSI uses Wilder smoothing (flat = 50), MACD uses 12/26/9 EMA. Warm-up values are null. No signal or order is generated.
+
+## Requirements and tracking
+
+- [Requirements specification](docs/REQUIREMENTS.md)
+- [Requirements progress and acceptance evidence](docs/PROGRESS.md)
+- [Data source decisions](docs/DATA_SOURCES.md)
 
 ## Architecture
 
