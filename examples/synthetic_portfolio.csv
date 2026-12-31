@@ -1,0 +1,3 @@
+ticker,sector,shares,average_cost,price,as_of,source
+DEMO-A,Industrial,100,10.00,12.00,2026-12-30T14:30:00+02:00,synthetic
+DEMO-B,Services,200,8.00,7.00,2026-12-30T14:30:00+02:00,synthetic
