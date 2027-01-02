@@ -17,13 +17,7 @@ echo Python 3.11 or newer is required. Install Python or check your PATH.
 goto failed
 
 :run
-echo Importing fictional demo data...
-%PY% -m stockagent.store_cli --db private/stockagent-demo.sqlite import examples/synthetic_daily_history.csv --ticker DEMO-A --as-of 2026-12-30T14:30:00+02:00
-if errorlevel 1 goto failed
-echo Generating offline demo dashboard...
-%PY% -m stockagent.dashboard --db private/stockagent-demo.sqlite --output reports/stockagent-demo.html --as-of 2026-12-30T14:30:00+02:00
-if errorlevel 1 goto failed
-start "" "%~dp0reports\stockagent-demo.html"
+%PY% -m stockagent.portfolio_app
 if errorlevel 1 goto failed
 exit /b 0
 
